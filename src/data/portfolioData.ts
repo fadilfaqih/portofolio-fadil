@@ -55,6 +55,7 @@ export interface CertificateItem {
   description: string;
   skills: string[];
   iconType: 'wing' | 'mask' | 'blade' | 'orb' | 'speed' | 'shield';
+  badgeLabel?: string;
   fileUrl?: string;
   previewImage?: string;
 }
@@ -218,7 +219,7 @@ export const DOCUMENTATION_DATA: DocumentationItem[] = [
     imagePosition: '28% 50%',
     tiltDeg: -2,
     category: 'Internship',
-    date: '2025 March',
+    date: 'March',
     location: 'PT Kinerja Andalan Raqyat',
     summary:
       'Team documentation during my one-month internship program at PT Kinerja Andalan Raqyat, where I designed and built the corporate microsite using WordPress.',
@@ -311,8 +312,25 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
       'Officially presented to Muhammad Fadil Faqih for his work in creating the company microsite using WordPress during his one-month internship period at PT Kinerja Andalan Raqyat.',
     skills: ['WordPress', 'Company Microsite', 'CMS Development', 'Responsive Web Design'],
     iconType: 'wing',
+    badgeLabel: 'Verified Internship Certificate',
     fileUrl: './sertifikat-magang-kar.pdf',
     previewImage: './sertifikat-magang-kar.jpg',
+  },
+  {
+    id: 'cert-revou-da',
+    title: 'Certificate of Completion — Intro to Data Analytics',
+    issuer: 'RevoU — PT Revolusi Cita Edukasi (CEO & Co-founder: Matteo Sutto)',
+    date: 'Issued // 3 February 2023',
+    credentialId: 'CERT-REVOU-DA-MFF',
+    rarity: 'EPIC',
+    status: 'ACHIEVED',
+    description:
+      'Awarded to Fadil Faqih for completing Intro to Data Analytics, a 1-week certified online Mini Course offered by RevoU (PT Revolusi Cita Edukasi).',
+    skills: ['Data Analytics', 'Data Interpretation', 'Analytical Thinking', 'RevoU Mini Course'],
+    iconType: 'orb',
+    badgeLabel: 'Verified Course Certificate',
+    fileUrl: './sertifikat-revou-data-analytics.pdf',
+    previewImage: './sertifikat-revou-data-analytics.png',
   },
 ];
 

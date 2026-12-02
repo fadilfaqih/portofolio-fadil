@@ -513,7 +513,7 @@ export function App() {
       </section>
 
       {/* ====================================================================
-          6. CERTIFICATE (VERIFIED PT KINERJA ANDALAN RAQYAT)
+          6. CERTIFICATE (VERIFIED CERTIFICATES)
           ==================================================================== */}
       <section id="certificate" className="content-section reveal">
         <div className="section-heading-wrap">
@@ -521,65 +521,69 @@ export function App() {
           <div className="section-underline" />
         </div>
 
-        {CERTIFICATES_DATA.map((cert) => (
-          <div key={cert.id} className="glass-card cert-showcase-card">
-            {cert.previewImage && (
-              <div
-                className="cert-img-wrap"
-                title="Click to enlarge certificate"
-                onClick={() => setSelectedCert(cert)}
-              >
-                <img
-                  src={cert.previewImage}
-                  alt={cert.title}
-                  className="cert-img-thumb"
-                />
-              </div>
-            )}
-
-            <div className="cert-info-col">
-              <span className="project-badge-pill" style={{ width: 'fit-content' }}>
-                Verified Internship Certificate
-              </span>
-              <h3 className="project-card-title" style={{ marginBottom: 0 }}>
-                {cert.title}
-              </h3>
-              <div className="cert-issuer-tag">{cert.issuer}</div>
-              <p className="project-card-desc" style={{ marginBottom: '0.25rem' }}>
-                {cert.description}
-              </p>
-              <div className="tags-row" style={{ marginBottom: '0.75rem' }}>
-                {cert.skills.map((sk) => (
-                  <span key={sk} className="tag-chip">
-                    ✓ {sk}
-                  </span>
-                ))}
-              </div>
-
-              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                {cert.fileUrl && (
-                  <a
-                    href={cert.fileUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-pill-cyan"
-                  >
-                    <span>📄</span>
-                    <span>Open / Download PDF ↗</span>
-                  </a>
-                )}
-                <button
-                  type="button"
-                  className="btn-pill-purple-outline"
+        <div className="certs-stack">
+          {CERTIFICATES_DATA.map((cert) => (
+            <div key={cert.id} className="glass-card cert-showcase-card">
+              {cert.previewImage && (
+                <div
+                  className="cert-img-wrap"
+                  title="Click to enlarge certificate"
                   onClick={() => setSelectedCert(cert)}
                 >
-                  <span>🔍</span>
-                  <span>Zoom Preview</span>
-                </button>
+                  <img
+                    src={cert.previewImage}
+                    alt={cert.title}
+                    className="cert-img-thumb"
+                  />
+                </div>
+              )}
+
+              <div className="cert-info-col">
+                <span className="project-badge-pill" style={{ width: 'fit-content' }}>
+                  {cert.badgeLabel || 'Verified Certificate'}
+                </span>
+                <h3 className="project-card-title" style={{ marginBottom: 0 }}>
+                  {cert.title}
+                </h3>
+                <div className="cert-issuer-tag">
+                  {cert.issuer} · {cert.date}
+                </div>
+                <p className="project-card-desc" style={{ marginBottom: '0.25rem' }}>
+                  {cert.description}
+                </p>
+                <div className="tags-row" style={{ marginBottom: '0.75rem' }}>
+                  {cert.skills.map((sk) => (
+                    <span key={sk} className="tag-chip">
+                      ✓ {sk}
+                    </span>
+                  ))}
+                </div>
+
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  {cert.fileUrl && (
+                    <a
+                      href={cert.fileUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-pill-cyan"
+                    >
+                      <span>📄</span>
+                      <span>Open / Download PDF ↗</span>
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    className="btn-pill-purple-outline"
+                    onClick={() => setSelectedCert(cert)}
+                  >
+                    <span>🔍</span>
+                    <span>Zoom Preview</span>
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
 
       {/* ====================================================================

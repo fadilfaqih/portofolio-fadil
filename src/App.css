@@ -1197,8 +1197,14 @@
 }
 
 /* ==========================================================================
-   SECTION 6: CERTIFICATE (VERIFIED INTERNSHIP CARD + FULL HD PREVIEW)
+   SECTION 6: CERTIFICATE (VERIFIED CERTIFICATES + FULL HD PREVIEW)
    ========================================================================== */
+.certs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
 .cert-showcase-card {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
