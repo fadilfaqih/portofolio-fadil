@@ -1,0 +1,77 @@
+:root {
+  --bg-main: #040711;
+  --bg-card: rgba(15, 23, 42, 0.56);
+  --bg-card-hover: rgba(20, 30, 56, 0.78);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-glow-cyan: rgba(34, 211, 238, 0.45);
+  --border-glow-purple: rgba(168, 85, 247, 0.45);
+
+  --cyan: #22d3ee;
+  --cyan-dark: #0891b2;
+  --purple: #a855f7;
+  --purple-dark: #7c3aed;
+  --indigo: #818cf8;
+
+  --grad-text: linear-gradient(90deg, #22d3ee 0%, #818cf8 50%, #c084fc 100%);
+  --grad-cyan: linear-gradient(90deg, #06b6d4 0%, #22d3ee 100%);
+  --grad-purple: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040711;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #22d3ee 0%, #a855f7 100%);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #67e8f9 0%, #c084fc 100%);
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
