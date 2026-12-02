@@ -219,7 +219,7 @@ export const DOCUMENTATION_DATA: DocumentationItem[] = [
     imagePosition: '28% 50%',
     tiltDeg: -2,
     category: 'Internship',
-    date: 'March',
+    date: 'February - March 2026',
     location: 'PT Kinerja Andalan Raqyat',
     summary:
       'Team documentation during my one-month internship program at PT Kinerja Andalan Raqyat, where I designed and built the corporate microsite using WordPress.',
@@ -240,7 +240,7 @@ export const DOCUMENTATION_DATA: DocumentationItem[] = [
     imagePosition: '50% 42%',
     tiltDeg: 1.8,
     category: 'Internship',
-    date: 'September - March 2026',
+    date: 'September 2026 - March 2027',
     location: 'Biro Keuangan & BMN — Ministry of Manpower RI (Kemnaker RI)',
     summary:
       'On-site documentation at the Secretariat General of the Ministry of Manpower RI (Kemnaker RI) in the Biro Keuangan & BMN division during the Meeting Room Booking Web project.',
