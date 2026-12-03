@@ -121,6 +121,17 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Lock page scroll while any modal is open
+  useEffect(() => {
+    const isModalOpen = Boolean(selectedCert || selectedProject);
+    document.body.style.overflow = isModalOpen ? 'hidden' : '';
+    document.documentElement.style.overflow = isModalOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    };
+  }, [selectedCert, selectedProject]);
+
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
@@ -738,69 +749,60 @@ export function App() {
       {selectedProject && selectedProject.previewImage && (
         <div className="modal-backdrop" onClick={() => setSelectedProject(null)}>
           <div
-            className="modal-box"
-            style={{ maxWidth: '540px' }}
+            className="modal-box modal-fit"
+            style={{ maxWidth: '520px' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="project-card-title" style={{ marginBottom: '0.3rem' }}>
-              {selectedProject.title}
-            </h3>
-            {selectedProject.previewCaption && (
-              <div className="cert-issuer-tag" style={{ marginBottom: '1rem' }}>
-                {selectedProject.previewCaption}
-              </div>
-            )}
-            <div className="project-modal-preview-wrap">
+            <div className="modal-fit-header">
+              <h3 className="modal-fit-title">{selectedProject.title}</h3>
+              {selectedProject.previewCaption && (
+                <div className="cert-issuer-tag">{selectedProject.previewCaption}</div>
+              )}
+            </div>
+            <div className="modal-fit-media">
               <img
                 src={selectedProject.previewImage}
                 alt={selectedProject.title}
-                className="project-modal-preview-img"
+                className="modal-fit-img"
               />
             </div>
-            <button
-              type="button"
-              className="btn-pill-cyan"
-              onClick={() => setSelectedProject(null)}
-            >
-              Close
-            </button>
+            <div className="modal-fit-footer">
+              <button
+                type="button"
+                className="btn-pill-cyan"
+                onClick={() => setSelectedProject(null)}
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
 
       {/* ====================================================================
-          MODAL: FULL CERTIFICATE ZOOM VIEW
+          MODAL: FULL CERTIFICATE ZOOM VIEW (FIT-TO-SCREEN, NO SCROLL)
           ==================================================================== */}
       {selectedCert && (
         <div className="modal-backdrop" onClick={() => setSelectedCert(null)}>
           <div
-            className="modal-box"
-            style={{ maxWidth: '820px' }}
+            className="modal-box modal-fit"
+            style={{ maxWidth: '880px' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="project-card-title" style={{ marginBottom: '0.35rem' }}>
-              {selectedCert.title}
-            </h3>
-            <div className="cert-issuer-tag" style={{ marginBottom: '1rem' }}>
-              {selectedCert.issuer}
+            <div className="modal-fit-header">
+              <h3 className="modal-fit-title">{selectedCert.title}</h3>
+              <div className="cert-issuer-tag">{selectedCert.issuer}</div>
             </div>
             {selectedCert.previewImage && (
-              <div
-                style={{
-                  borderRadius: '14px',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(34, 211, 238, 0.3)',
-                  marginBottom: '1.25rem',
-                }}
-              >
+              <div className="modal-fit-media">
                 <img
                   src={selectedCert.previewImage}
                   alt={selectedCert.title}
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
+                  className="modal-fit-img"
                 />
               </div>
             )}
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="modal-fit-footer">
               <button
                 type="button"
                 className="btn-pill-cyan"

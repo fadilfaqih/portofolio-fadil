@@ -1492,31 +1492,84 @@ a.contact-info-link:hover {
 }
 
 /* ==========================================================================
-   CLEAN CENTERED MODAL (FOR DOCS & FULL CERTIFICATE VIEW)
+   CLEAN CENTERED MODAL (FIT-TO-SCREEN, NO SCROLL)
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(2, 6, 17, 0.82);
+  background: rgba(2, 6, 17, 0.85);
   backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.25rem 1.5rem;
+  padding: 1.5rem;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .modal-box {
   width: 100%;
   max-width: 720px;
-  max-height: calc(100vh - 4.5rem);
-  overflow-y: auto;
+  max-height: calc(100dvh - 3rem);
+  overflow: hidden;
   background: #0b1122;
   border: 1px solid rgba(34, 211, 238, 0.3);
   border-radius: 22px;
-  padding: 1.75rem 2rem;
+  padding: 1.35rem 1.6rem;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
   animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-fit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.modal-fit-header {
+  flex-shrink: 0;
+}
+
+.modal-fit-title {
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #22d3ee 0%, #60a5fa 55%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.2rem;
+  line-height: 1.25;
+}
+
+.modal-fit-media {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  background: rgba(4, 7, 17, 0.85);
+  padding: 0.4rem;
+}
+
+.modal-fit-img {
+  max-width: 100%;
+  max-height: calc(100dvh - 13.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+.modal-fit-footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-start;
 }
 
 /* ==========================================================================
