@@ -450,10 +450,7 @@ export function App() {
 
         <div className="projects-stack">
           {PROJECTS_DATA.map((prj, idx) => (
-            <article
-              key={prj.id}
-              className={`glass-card featured-project-card ${prj.previewImage ? 'has-preview' : ''}`}
-            >
+            <article key={prj.id} className="glass-card featured-project-card">
               <div className="project-card-body">
                 <div className="project-card-top">
                   <div className={`icon-square ${idx === 0 ? 'cyan' : 'purple'}`}>
@@ -472,47 +469,40 @@ export function App() {
                   ))}
                 </ul>
 
-                <div className="tech-label-mini">Technologies &amp; Tools Used</div>
-                <div className="tags-row">
-                  {prj.techStack.map((tech) => (
-                    <span key={tech} className="tag-chip">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <div className="project-card-footer">
+                  <div className="tech-label-mini">Technologies &amp; Tools Used</div>
+                  <div className="tags-row">
+                    {prj.techStack.map((tech) => (
+                      <span key={tech} className="tag-chip">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
 
-                {prj.previewImage && (
-                  <div className="project-action-row">
-                    <button
-                      type="button"
-                      className="btn-pill-purple-outline"
+                  {prj.previewImage && (
+                    <div
+                      className="project-preview-strip"
+                      title="Click to enlarge website preview"
                       onClick={() => setSelectedProject(prj)}
                     >
-                      <span>🔍</span>
-                      <span>View Website Preview</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {prj.previewImage && (
-                <div
-                  className="project-preview-col"
-                  title="Click to enlarge website preview"
-                  onClick={() => setSelectedProject(prj)}
-                >
-                  <div className="project-phone-frame">
-                    <img
-                      src={prj.previewImage}
-                      alt={prj.previewCaption || prj.title}
-                      className="project-phone-img"
-                    />
-                  </div>
-                  <span className="project-preview-hint">
-                    🔍 {prj.previewCaption || 'Click to zoom preview'}
-                  </span>
+                      <div className="project-mini-thumb">
+                        <img
+                          src={prj.previewImage}
+                          alt={prj.previewCaption || prj.title}
+                          className="project-mini-img"
+                        />
+                      </div>
+                      <div className="project-preview-meta">
+                        <span className="project-preview-label">Live Website Preview</span>
+                        <span className="project-preview-caption">
+                          {prj.previewCaption || 'Click to zoom preview'}
+                        </span>
+                        <span className="project-preview-cta">🔍 View Preview ↗</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </article>
           ))}
         </div>
