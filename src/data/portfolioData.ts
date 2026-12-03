@@ -219,7 +219,7 @@ export const DOCUMENTATION_DATA: DocumentationItem[] = [
     imagePosition: '28% 50%',
     tiltDeg: -2,
     category: 'Internship',
-    date: 'February - March 2026',
+    date: 'February - March 2025',
     location: 'PT Kinerja Andalan Raqyat',
     summary:
       'Team documentation during my one-month internship program at PT Kinerja Andalan Raqyat, where I designed and built the corporate microsite using WordPress.',
