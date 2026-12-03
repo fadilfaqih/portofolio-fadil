@@ -1033,104 +1033,101 @@
 }
 
 /* ==========================================================================
-   SECTION 5: FEATURED PROJECTS (SIDE-BY-SIDE 2-COLUMN CARDS)
+   SECTION 5: FEATURED PROJECTS (EXACT VIDEO FULL-WIDTH CARD STYLE)
    ========================================================================== */
 .projects-stack {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
-  align-items: stretch;
 }
 
 .featured-project-card {
-  padding: 1.75rem 1.85rem;
-  display: flex;
-  flex-direction: column;
+  padding: 2rem 2.2rem;
+}
+
+.featured-project-card.has-preview {
+  display: grid;
+  grid-template-columns: 1fr 225px;
+  gap: 2rem;
+  align-items: center;
 }
 
 .project-card-body {
   min-width: 0;
+}
+
+.project-action-row {
+  margin-top: 1.25rem;
+}
+
+.project-preview-col {
   display: flex;
   flex-direction: column;
-  flex: 1;
-}
-
-.project-card-footer {
-  margin-top: auto;
-}
-
-.project-preview-strip {
-  margin-top: 1.15rem;
-  padding: 0.7rem 0.9rem;
-  border-radius: 14px;
-  background: rgba(4, 7, 17, 0.7);
-  border: 1px solid rgba(168, 85, 247, 0.32);
-  display: flex;
   align-items: center;
-  gap: 0.95rem;
+  gap: 0.65rem;
   cursor: pointer;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.project-preview-strip:hover {
-  border-color: rgba(34, 211, 238, 0.55);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), 0 0 20px rgba(168, 85, 247, 0.18);
-}
-
-.project-mini-thumb {
-  width: 64px;
-  height: 86px;
-  flex-shrink: 0;
-  padding: 3px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.6) 0%, rgba(168, 85, 247, 0.7) 100%);
+.project-phone-frame {
+  width: 100%;
+  max-width: 215px;
+  aspect-ratio: 9 / 17.5;
+  padding: 5px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.55) 0%, rgba(168, 85, 247, 0.65) 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), 0 0 26px rgba(168, 85, 247, 0.16);
   overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 
-.project-mini-img {
+.project-preview-col:hover .project-phone-frame {
+  transform: translateY(-5px) scale(1.025);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58), 0 0 34px rgba(34, 211, 238, 0.28);
+}
+
+.project-phone-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
   display: block;
-  border-radius: 9px;
+  border-radius: 19px;
 }
 
-.project-preview-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
-  min-width: 0;
-}
-
-.project-preview-label {
+.project-preview-hint {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
-  color: #67e8f9;
+  color: #cbd5e1;
+  text-align: center;
+  line-height: 1.4;
 }
 
-.project-preview-caption {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #e2e8f0;
-  line-height: 1.35;
+.project-modal-preview-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(168, 85, 247, 0.38);
+  background: #040711;
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
 }
 
-.project-preview-cta {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #d8b4fe;
-  margin-top: 0.1rem;
+.project-modal-preview-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 66vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
 }
 
 .project-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1.1rem;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
   flex-wrap: wrap;
 }
 
@@ -1145,7 +1142,7 @@
 }
 
 .project-card-title {
-  font-size: clamp(1.18rem, 1.8vw, 1.42rem);
+  font-size: clamp(1.3rem, 2.3vw, 1.7rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   background: linear-gradient(90deg, #22d3ee 0%, #60a5fa 55%, #c084fc 100%);
@@ -1153,7 +1150,6 @@
   background-clip: text;
   color: transparent;
   margin-bottom: 0.35rem;
-  line-height: 1.28;
 }
 
 .project-card-sub {
@@ -1604,7 +1600,7 @@ a.contact-info-link:hover {
   .about-grid-4,
   .skills-three-col,
   .doc-photo-grid,
-  .projects-stack,
+  .featured-project-card.has-preview,
   .cert-showcase-card,
   .contact-two-col {
     grid-template-columns: 1fr;
