@@ -296,22 +296,17 @@ export function App() {
 
           <div className="glass-card about-bio-card">
             <p className="about-bio-text">
-              Hello! I&apos;m <span className="hl-cyan">Muhammad Fadil Faqih</span>, a Bachelor of{' '}
               <span className="hl-cyan">Informatics Engineering</span> graduate from{' '}
-              <span className="hl-purple">Universitas Indraprasta PGRI (UNINDRA)</span>. I have a
-              strong passion for building fast, clean, responsive, and user-friendly web
-              applications that support digital operations for institutions and businesses.
+              <span className="hl-purple">Universitas Indraprasta PGRI (UNINDRA)</span>, with
+              hands-on experience building projects that range from simple websites to more complex
+              applications. I enjoy combining technical skills with{' '}
+              <span className="hl-cyan">creative problem-solving</span> to deliver solutions that
+              are effective and engaging.
             </p>
             <p className="about-bio-text">
-              My hands-on experience includes developing a{' '}
-              <span className="hl-cyan">
-                Meeting Room Booking Web Application for Biro Keuangan &amp; BMN — Kemnaker RI
-              </span>{' '}
-              and building a{' '}
-              <span className="hl-purple">
-                WordPress Company Microsite at PT Kinerja Andalan Raqyat
-              </span>{' '}
-              during a one-month internship program.
+              I work well both in a <span className="hl-purple">team and independently</span>, and
+              I adapt easily to new people from diverse backgrounds. I have also been actively
+              involved in both academic and non-academic activities.
             </p>
           </div>
         </div>
