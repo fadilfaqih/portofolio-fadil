@@ -555,24 +555,12 @@ export function App() {
                 </div>
 
                 <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  {cert.fileUrl && (
-                    <a
-                      href={cert.fileUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-pill-cyan"
-                    >
-                      <span>📄</span>
-                      <span>Open / Download PDF ↗</span>
-                    </a>
-                  )}
                   <button
                     type="button"
-                    className="btn-pill-purple-outline"
+                    className="btn-pill-cyan"
                     onClick={() => setSelectedCert(cert)}
                   >
-                    <span>🔍</span>
-                    <span>Zoom Preview</span>
+                    <span>Details</span>
                   </button>
                 </div>
               </div>
