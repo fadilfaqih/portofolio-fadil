@@ -63,6 +63,20 @@ export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
 
+  // Carousel indices (Projects & Certificate)
+  const [projectSlide, setProjectSlide] = useState<number>(0);
+  const [certSlide, setCertSlide] = useState<number>(0);
+
+  const prevProject = () =>
+    setProjectSlide((prev) => (prev === 0 ? PROJECTS_DATA.length - 1 : prev - 1));
+  const nextProject = () =>
+    setProjectSlide((prev) => (prev === PROJECTS_DATA.length - 1 ? 0 : prev + 1));
+
+  const prevCert = () =>
+    setCertSlide((prev) => (prev === 0 ? CERTIFICATES_DATA.length - 1 : prev - 1));
+  const nextCert = () =>
+    setCertSlide((prev) => (prev === CERTIFICATES_DATA.length - 1 ? 0 : prev + 1));
+
   // Contact Form State
   const [senderName, setSenderName] = useState<string>('');
   const [senderEmail, setSenderEmail] = useState<string>('');
@@ -440,7 +454,7 @@ export function App() {
       </section>
 
       {/* ====================================================================
-          5. PROJECT (FEATURED PROJECTS — EXACT VIDEO CARD LAYOUT)
+          5. PROJECT (FEATURED PROJECTS — HORIZONTAL CAROUSEL)
           ==================================================================== */}
       <section id="projects" className="content-section reveal">
         <div className="section-heading-wrap">
@@ -448,78 +462,148 @@ export function App() {
           <div className="section-underline" />
         </div>
 
-        <div className="projects-stack">
-          {PROJECTS_DATA.map((prj, idx) => (
-            <article
-              key={prj.id}
-              className={`glass-card featured-project-card ${prj.previewImage ? 'has-preview' : ''}`}
+        <div className="carousel-shell">
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-side prev"
+            aria-label="Previous project"
+            onClick={prevProject}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div className="carousel-viewport">
+            <div
+              className="carousel-track"
+              style={{ transform: `translateX(-${projectSlide * 100}%)` }}
             >
-              <div className="project-card-body">
-                <div className="project-card-top">
-                  <div className={`icon-square ${idx === 0 ? 'cyan' : 'purple'}`}>
-                    {idx === 0 ? '📅' : '🌐'}
-                  </div>
-                  <span className="project-badge-pill">{prj.metrics}</span>
+              {PROJECTS_DATA.map((prj, idx) => (
+                <div key={prj.id} className="carousel-slide">
+                  <article
+                    className={`glass-card featured-project-card ${prj.previewImage ? 'has-preview' : ''}`}
+                  >
+                    <div className="project-card-body">
+                      <div className="project-card-top">
+                        <div className={`icon-square ${idx === 0 ? 'cyan' : 'purple'}`}>
+                          {idx === 0 ? '📅' : '🌐'}
+                        </div>
+                        <span className="project-badge-pill">{prj.metrics}</span>
+                      </div>
+
+                      <h3 className="project-card-title">{prj.title}</h3>
+                      <p className="project-card-sub">{prj.subtitle}</p>
+                      <p className="project-card-desc">{prj.description}</p>
+
+                      <ul className="project-highlights-list">
+                        {prj.highlights.map((item, i) => (
+                          <li key={i}>{item}</li>
+                        ))}
+                      </ul>
+
+                      <div className="tech-label-mini">Technologies &amp; Tools Used</div>
+                      <div className="tags-row">
+                        {prj.techStack.map((tech) => (
+                          <span key={tech} className="tag-chip">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      {prj.previewImage && (
+                        <div className="project-action-row">
+                          <button
+                            type="button"
+                            className="btn-pill-purple-outline"
+                            onClick={() => setSelectedProject(prj)}
+                          >
+                            <span>🔍</span>
+                            <span>View Website Preview</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    {prj.previewImage && (
+                      <div
+                        className="project-preview-col"
+                        title="Click to enlarge website preview"
+                        onClick={() => setSelectedProject(prj)}
+                      >
+                        <div className="project-phone-frame">
+                          <img
+                            src={prj.previewImage}
+                            alt={prj.previewCaption || prj.title}
+                            className="project-phone-img"
+                          />
+                        </div>
+                        <span className="project-preview-hint">
+                          🔍 {prj.previewCaption || 'Click to zoom preview'}
+                        </span>
+                      </div>
+                    )}
+                  </article>
                 </div>
+              ))}
+            </div>
+          </div>
 
-                <h3 className="project-card-title">{prj.title}</h3>
-                <p className="project-card-sub">{prj.subtitle}</p>
-                <p className="project-card-desc">{prj.description}</p>
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-side next"
+            aria-label="Next project"
+            onClick={nextProject}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
 
-                <ul className="project-highlights-list">
-                  {prj.highlights.map((item, i) => (
-                    <li key={i}>{item}</li>
-                  ))}
-                </ul>
+        <div className="carousel-controls-bar">
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-inline"
+            aria-label="Previous project"
+            onClick={prevProject}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
 
-                <div className="tech-label-mini">Technologies &amp; Tools Used</div>
-                <div className="tags-row">
-                  {prj.techStack.map((tech) => (
-                    <span key={tech} className="tag-chip">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+          <div className="carousel-dots">
+            {PROJECTS_DATA.map((prj, idx) => (
+              <button
+                key={prj.id}
+                type="button"
+                className={`carousel-dot ${projectSlide === idx ? 'active' : ''}`}
+                aria-label={`Go to project ${idx + 1}`}
+                onClick={() => setProjectSlide(idx)}
+              />
+            ))}
+          </div>
 
-                {prj.previewImage && (
-                  <div className="project-action-row">
-                    <button
-                      type="button"
-                      className="btn-pill-purple-outline"
-                      onClick={() => setSelectedProject(prj)}
-                    >
-                      <span>🔍</span>
-                      <span>View Website Preview</span>
-                    </button>
-                  </div>
-                )}
-              </div>
+          <span className="carousel-counter">
+            0{projectSlide + 1} / 0{PROJECTS_DATA.length}
+          </span>
 
-              {prj.previewImage && (
-                <div
-                  className="project-preview-col"
-                  title="Click to enlarge website preview"
-                  onClick={() => setSelectedProject(prj)}
-                >
-                  <div className="project-phone-frame">
-                    <img
-                      src={prj.previewImage}
-                      alt={prj.previewCaption || prj.title}
-                      className="project-phone-img"
-                    />
-                  </div>
-                  <span className="project-preview-hint">
-                    🔍 {prj.previewCaption || 'Click to zoom preview'}
-                  </span>
-                </div>
-              )}
-            </article>
-          ))}
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-inline"
+            aria-label="Next project"
+            onClick={nextProject}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
         </div>
       </section>
 
       {/* ====================================================================
-          6. CERTIFICATE (VERIFIED CERTIFICATES)
+          6. CERTIFICATE (VERIFIED CERTIFICATES — HORIZONTAL CAROUSEL)
           ==================================================================== */}
       <section id="certificate" className="content-section reveal">
         <div className="section-heading-wrap">
@@ -527,56 +611,127 @@ export function App() {
           <div className="section-underline" />
         </div>
 
-        <div className="certs-stack">
-          {CERTIFICATES_DATA.map((cert) => (
-            <div key={cert.id} className="glass-card cert-showcase-card">
-              {cert.previewImage && (
-                <div
-                  className="cert-img-wrap"
-                  title="Click to enlarge certificate"
-                  onClick={() => setSelectedCert(cert)}
-                >
-                  <img
-                    src={cert.previewImage}
-                    alt={cert.title}
-                    className="cert-img-thumb"
-                  />
-                </div>
-              )}
+        <div className="carousel-shell">
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-side prev"
+            aria-label="Previous certificate"
+            onClick={prevCert}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
 
-              <div className="cert-info-col">
-                <span className="project-badge-pill" style={{ width: 'fit-content' }}>
-                  {cert.badgeLabel || 'Verified Certificate'}
-                </span>
-                <h3 className="project-card-title" style={{ marginBottom: 0 }}>
-                  {cert.title}
-                </h3>
-                <div className="cert-issuer-tag">
-                  {cert.issuer} · {cert.date}
-                </div>
-                <p className="project-card-desc" style={{ marginBottom: '0.25rem' }}>
-                  {cert.description}
-                </p>
-                <div className="tags-row" style={{ marginBottom: '0.75rem' }}>
-                  {cert.skills.map((sk) => (
-                    <span key={sk} className="tag-chip">
-                      ✓ {sk}
-                    </span>
-                  ))}
-                </div>
+          <div className="carousel-viewport">
+            <div
+              className="carousel-track"
+              style={{ transform: `translateX(-${certSlide * 100}%)` }}
+            >
+              {CERTIFICATES_DATA.map((cert) => (
+                <div key={cert.id} className="carousel-slide">
+                  <div className="glass-card cert-showcase-card">
+                    {cert.previewImage && (
+                      <div
+                        className="cert-img-wrap"
+                        title="Click to enlarge certificate"
+                        onClick={() => setSelectedCert(cert)}
+                      >
+                        <img
+                          src={cert.previewImage}
+                          alt={cert.title}
+                          className="cert-img-thumb"
+                        />
+                      </div>
+                    )}
 
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    className="btn-pill-cyan"
-                    onClick={() => setSelectedCert(cert)}
-                  >
-                    <span>Details</span>
-                  </button>
+                    <div className="cert-info-col">
+                      <span className="project-badge-pill" style={{ width: 'fit-content' }}>
+                        {cert.badgeLabel || 'Verified Certificate'}
+                      </span>
+                      <h3 className="project-card-title" style={{ marginBottom: 0 }}>
+                        {cert.title}
+                      </h3>
+                      <div className="cert-issuer-tag">
+                        {cert.issuer} · {cert.date}
+                      </div>
+                      <p className="project-card-desc" style={{ marginBottom: '0.25rem' }}>
+                        {cert.description}
+                      </p>
+                      <div className="tags-row" style={{ marginBottom: '0.75rem' }}>
+                        {cert.skills.map((sk) => (
+                          <span key={sk} className="tag-chip">
+                            ✓ {sk}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className="btn-pill-cyan"
+                          onClick={() => setSelectedCert(cert)}
+                        >
+                          <span>Details</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-side next"
+            aria-label="Next certificate"
+            onClick={nextCert}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="carousel-controls-bar">
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-inline"
+            aria-label="Previous certificate"
+            onClick={prevCert}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div className="carousel-dots">
+            {CERTIFICATES_DATA.map((cert, idx) => (
+              <button
+                key={cert.id}
+                type="button"
+                className={`carousel-dot ${certSlide === idx ? 'active' : ''}`}
+                aria-label={`Go to certificate ${idx + 1}`}
+                onClick={() => setCertSlide(idx)}
+              />
+            ))}
+          </div>
+
+          <span className="carousel-counter">
+            0{certSlide + 1} / 0{CERTIFICATES_DATA.length}
+          </span>
+
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-inline"
+            aria-label="Next certificate"
+            onClick={nextCert}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
         </div>
       </section>
 
