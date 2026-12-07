@@ -510,37 +510,29 @@ export function App() {
                           </span>
                         ))}
                       </div>
-
-                      {prj.previewImage && (
-                        <div className="project-action-row">
-                          <button
-                            type="button"
-                            className="btn-pill-purple-outline"
-                            onClick={() => setSelectedProject(prj)}
-                          >
-                            <span>🔍</span>
-                            <span>View Website Preview</span>
-                          </button>
-                        </div>
-                      )}
                     </div>
 
                     {prj.previewImage && (
-                      <div
-                        className="project-preview-col"
-                        title="Click to enlarge website preview"
-                        onClick={() => setSelectedProject(prj)}
-                      >
-                        <div className="project-phone-frame">
+                      <div className="project-preview-col">
+                        <div
+                          className="project-phone-frame"
+                          title="Click to enlarge website preview"
+                          onClick={() => setSelectedProject(prj)}
+                        >
                           <img
                             src={prj.previewImage}
                             alt={prj.previewCaption || prj.title}
                             className="project-phone-img"
                           />
                         </div>
-                        <span className="project-preview-hint">
-                          🔍 {prj.previewCaption || 'Click to zoom preview'}
-                        </span>
+                        <button
+                          type="button"
+                          className="btn-pill-purple-outline btn-preview-compact"
+                          onClick={() => setSelectedProject(prj)}
+                        >
+                          <span>🔍</span>
+                          <span>View Website Preview</span>
+                        </button>
                       </div>
                     )}
                   </article>
