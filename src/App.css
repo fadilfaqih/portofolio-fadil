@@ -107,10 +107,12 @@
    ========================================================================== */
 .portfolio-page {
   position: relative;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   background-color: var(--bg-main);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .ambient-bg {
@@ -164,6 +166,8 @@
   top: 0;
   left: 0;
   right: 0;
+  width: 100%;
+  max-width: 100%;
   z-index: 100;
   height: 68px;
   background: rgba(4, 7, 17, 0.72);
@@ -274,12 +278,14 @@
    ========================================================================== */
 .hero-section {
   position: relative;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 7.5rem 1.5rem 4rem;
+  padding: 5.5rem 1.5rem 2.5rem;
   text-align: center;
   z-index: 1;
   overflow: hidden;
@@ -431,7 +437,7 @@
 
 /* Animated Bouncing Mouse Scroll Indicator (Exact Video Detail) */
 .scroll-mouse-btn {
-  margin-top: 3rem;
+  margin-top: 2rem;
   background: none;
   border: none;
   cursor: pointer;
@@ -465,6 +471,7 @@
 .content-section {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 1020px;
   margin: 0 auto;
   padding: 5.5rem 1.5rem;
@@ -1167,7 +1174,7 @@
   letter-spacing: 0.04em;
 }
 
-@media (max-width: 1160px) {
+@media (max-width: 1220px) {
   .carousel-arrow-side {
     display: none;
   }
